@@ -1,10 +1,6 @@
-/*
-Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-
-*/
 package main
 
-import "nixappinserter/cmd"
+import "nai/cmd"
 
 func main() {
 	cmd.Execute()

@@ -1,0 +1,29 @@
+package cmd
+
+import (
+	"fmt"
+	"os"
+	"os/exec"
+	"runtime"
+	"strings"
+)
+
+// This func is stolen from my Glotnit project
+func executeCommand(command string, extra []string) error {
+	var c *exec.Cmd
+	if runtime.GOOS == "windows" {
+		fullcommand := strings.Join(append([]string{command}, extra...), " ")
+		c = exec.Command("cmd", "/C", fullcommand)
+	} else {
+		args := append([]string{"-c", command + ` "$@"`, "sh"}, extra...)
+		c = exec.Command("sh", args...)
+	}
+	c.Stdout = os.Stdout
+	c.Stdin = os.Stdin
+	c.Stderr = os.Stderr
+
+	if err := c.Run(); err != nil {
+		return fmt.Errorf("%w: From the run command:", err)
+	}
+	return nil
+}
