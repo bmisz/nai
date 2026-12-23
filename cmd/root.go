@@ -34,7 +34,7 @@ to quickly create a Cobra application.`,
 				continue
 			}
 
-			lines = slices.Insert(lines, i+1, fmt.Sprintf("\t\t%s\n", args[0]))
+			lines = slices.Insert(lines, i+1, fmt.Sprintf("    %s\n", args[0]))
 			if err := os.WriteFile("/etc/nixos/configuration.nix", []byte(strings.Join(lines, "")), 0o644); err != nil {
 				return err
 			}
