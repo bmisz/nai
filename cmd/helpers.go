@@ -9,7 +9,8 @@ import (
 	"strings"
 )
 
-// This func is stolen and modified from my Glotnit project
+// This func is stolen and modified from my Glotnit project.
+// Hence why it has a windows section for a Nix OS program.
 func executeCommand(command string, extra []string, verbose bool) error {
 	var c *exec.Cmd
 	if runtime.GOOS == "windows" {

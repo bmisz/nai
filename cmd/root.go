@@ -6,6 +6,7 @@ package cmd
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"slices"
 	"strings"
 
@@ -13,7 +14,7 @@ import (
 )
 
 func packageExists(app string) bool {
-	err := executeCommand("nix eval --raw nixpkgs#"+app+".name", nil, false)
+	err := exec.Command("nix", "eval", "--raw", "nixpkgs#"+app+".name").Run()
 	return err == nil
 }
 
@@ -30,7 +31,7 @@ nai to do it all at once.`,
 			return err
 		}
 
-		if !packageExists(args[0]) && !force{
+		if !packageExists(args[0]) && !force {
 			return fmt.Errorf("Package: %s not found in nixpkgs.", args[0])
 		}
 
@@ -49,6 +50,7 @@ nai to do it all at once.`,
 			if err := os.WriteFile("/etc/nixos/configuration.nix", []byte(strings.Join(lines, "")), 0o644); err != nil {
 				return err
 			}
+			break
 		}
 
 		s, err := cmd.Flags().GetBool("switch")
@@ -57,6 +59,9 @@ nai to do it all at once.`,
 		}
 		if s {
 			if err := executeCommand("nixos-rebuild switch", nil, true); err != nil {
+				if err := os.WriteFile("/etc/nixos/configuration.nix", data, 0o644); err != nil {
+					return err
+				}
 				return err
 			}
 		}
@@ -66,7 +71,7 @@ nai to do it all at once.`,
 }
 
 func Execute() {
-	rootCmd.Version = "v0.1.3"
+	rootCmd.Version = "v0.1.4"
 	err := rootCmd.Execute()
 	if err != nil {
 		os.Exit(1)

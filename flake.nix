@@ -9,7 +9,7 @@
     packages = builtins.mapAttrs (system: pkgs: {
       default = pkgs.buildGoModule.override { go = pkgs.go_1_27; } {
         pname = "nai";
-        version = "0.1.0";
+        version = "0.1.4";
 
         src = ./.;
 
