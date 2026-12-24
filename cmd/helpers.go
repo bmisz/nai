@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"runtime"
@@ -18,9 +19,9 @@ func executeCommand(command string, extra []string) error {
 		args := append([]string{"-c", command + ` "$@"`, "sh"}, extra...)
 		c = exec.Command("sh", args...)
 	}
-	c.Stdout = os.Stdout
+	c.Stdout = io.Discard
 	c.Stdin = os.Stdin
-	c.Stderr = os.Stderr
+	c.Stderr = io.Discard
 
 	if err := c.Run(); err != nil {
 		return fmt.Errorf("%w: From the run command:", err)

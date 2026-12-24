@@ -12,6 +12,11 @@ import (
 	"github.com/spf13/cobra"
 )
 
+func packageExists(app string) bool {
+	err := executeCommand("nix eval --raw nixpkgs#"+app+".name", nil)
+	return err == nil
+}
+
 var rootCmd = &cobra.Command{
 	Use:   "nai",
 	Short: "Add an app with one command to your Nix OS config",
@@ -20,6 +25,10 @@ and take the time to type the app they want and then save and etc. You can just 
 nai to do it all at once.`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
+		if !packageExists(args[0]) {
+			return fmt.Errorf("Package: %s not found in nixpkgs.", args[0])
+		}
+
 		data, err := os.ReadFile("/etc/nixos/configuration.nix")
 		if err != nil {
 			return err
