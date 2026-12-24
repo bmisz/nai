@@ -52,6 +52,7 @@ nai to do it all at once.`,
 }
 
 func Execute() {
+	rootCmd.Version = "v0.1.0"
 	err := rootCmd.Execute()
 	if err != nil {
 		os.Exit(1)
