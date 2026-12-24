@@ -13,14 +13,11 @@ import (
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "nixappinserter",
-	Short: "Add an app with one command",
-	Long: `A longer description that spans multiple lines and likely contains
-examples and usage of using your application. For example:
-
-Cobra is a CLI library for Go that empowers applications.
-This application is a tool to generate the needed files
-to quickly create a Cobra application.`,
+	Use:   "nai",
+	Short: "Add an app with one command to your Nix OS config",
+	Long: `Nai is a solution for those who dont want to have to manually go into their config
+and take the time to type the app they want and then save and etc. You can just use
+nai to do it all at once.`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		data, err := os.ReadFile("/etc/nixos/configuration.nix")
