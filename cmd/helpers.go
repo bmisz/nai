@@ -9,8 +9,8 @@ import (
 	"strings"
 )
 
-// This func is stolen from my Glotnit project
-func executeCommand(command string, extra []string) error {
+// This func is stolen and modified from my Glotnit project
+func executeCommand(command string, extra []string, verbose bool) error {
 	var c *exec.Cmd
 	if runtime.GOOS == "windows" {
 		fullcommand := strings.Join(append([]string{command}, extra...), " ")
@@ -19,9 +19,15 @@ func executeCommand(command string, extra []string) error {
 		args := append([]string{"-c", command + ` "$@"`, "sh"}, extra...)
 		c = exec.Command("sh", args...)
 	}
-	c.Stdout = io.Discard
-	c.Stdin = os.Stdin
-	c.Stderr = io.Discard
+	if verbose {
+		c.Stdout = os.Stdout
+		c.Stdin = os.Stdin
+		c.Stderr = os.Stderr
+	} else {
+		c.Stdout = io.Discard
+		c.Stdin = os.Stdin
+		c.Stderr = io.Discard
+	}
 
 	if err := c.Run(); err != nil {
 		return fmt.Errorf("%w: From the run command:", err)

@@ -13,7 +13,7 @@ import (
 )
 
 func packageExists(app string) bool {
-	err := executeCommand("nix eval --raw nixpkgs#"+app+".name", nil)
+	err := executeCommand("nix eval --raw nixpkgs#"+app+".name", nil, false)
 	return err == nil
 }
 
@@ -56,7 +56,7 @@ nai to do it all at once.`,
 			return err
 		}
 		if s {
-			if err := executeCommand("nixos-rebuild switch", nil); err != nil {
+			if err := executeCommand("nixos-rebuild switch", nil, true); err != nil {
 				return err
 			}
 		}

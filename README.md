@@ -42,6 +42,7 @@ inputs.nai.packages.${pkgs.stdenv.hostPlatform.system}.default
 ```sh
 sudo nai <app>
 ```
+*Note: Nai does not check if the application is already listed.*
 Including the -s flag will automatically run `nixos-rebuild switch`
 ```sh
 sudo nai <app> -s
