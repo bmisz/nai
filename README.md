@@ -47,4 +47,9 @@ Including the -s flag will automatically run `nixos-rebuild switch`
 ```sh
 sudo nai <app> -s
 ```
+### Updating
+```sh
+nix flake update nai
+sudo nixos-rebuild switch
+```
 
