@@ -25,6 +25,17 @@ So if you use users.users.alice.packages... or home manager, then this will not 
 
 I will also admit that it kind of violates the philosophy of being verbose with commands, especially commands that touch a directory owned by root and not user.
 
+## Installation
+### With Flake
+Add in your inputs block of your flake:
+```nix
+nai.url = "github/bmisz/nai";
+```
+In your configuration.nix add in environment.systemPackages = with pkgs; [:
+```nix
+inputs.nai.packages.${pkgs.stdenv.hostPlatform.system}.default
+```
+
 ## Usage
 **Nai must be ran with sudo or sudo-like privileges, as it works in the nixos directory which is not owned by the user.**
 
