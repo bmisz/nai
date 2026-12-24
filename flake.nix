@@ -13,7 +13,6 @@
 
         src = ./.;
 
-        # Leave this dummy hash on your first `nix build` to get the real vendorHash
         vendorHash = "sha256-7K17JaXFsjf163g5PXCb5ng2gYdotnZ2IDKk8KFjNj0=";
       };
     }) nixpkgs.legacyPackages;
