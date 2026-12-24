@@ -3,6 +3,7 @@
 nai
 result
 result-*
+releaser.sh
 
 # Binaries for programn and plugins
 *.exe

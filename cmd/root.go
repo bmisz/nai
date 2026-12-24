@@ -60,5 +60,4 @@ func Execute() {
 
 func init() {
 	rootCmd.Flags().BoolP("switch", "s", false, "Switches to new nixos config automatically")
-	rootCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
 }
