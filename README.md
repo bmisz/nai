@@ -29,7 +29,7 @@ I will also admit that it kind of violates the philosophy of being verbose with 
 ### With Flake
 Add in your inputs block of your flake:
 ```nix
-nai.url = "github/bmisz/nai";
+nai.url = "github:bmisz/nai";
 ```
 In your configuration.nix add in environment.systemPackages = with pkgs; [:
 ```nix
@@ -46,6 +46,13 @@ sudo nai <app>
 Including the -s flag will automatically run `nixos-rebuild switch`
 ```sh
 sudo nai <app> -s
+```
+*Also note that Nai only works for lists more than one line with an indent of 4 spaces:*
+```
+  environment.systemPackages = with pkgs; [
+    foo
+    bar
+  ];
 ```
 ### Updating
 ```sh
