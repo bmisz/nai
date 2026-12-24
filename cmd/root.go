@@ -25,7 +25,12 @@ and take the time to type the app they want and then save and etc. You can just 
 nai to do it all at once.`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		if !packageExists(args[0]) {
+		force, err := cmd.Flags().GetBool("force")
+		if err != nil {
+			return err
+		}
+
+		if !packageExists(args[0]) && !force{
 			return fmt.Errorf("Package: %s not found in nixpkgs.", args[0])
 		}
 
@@ -61,7 +66,7 @@ nai to do it all at once.`,
 }
 
 func Execute() {
-	rootCmd.Version = "v0.1.1"
+	rootCmd.Version = "v0.1.2"
 	err := rootCmd.Execute()
 	if err != nil {
 		os.Exit(1)
@@ -70,4 +75,5 @@ func Execute() {
 
 func init() {
 	rootCmd.Flags().BoolP("switch", "s", false, "Switches to new nixos config automatically")
+	rootCmd.Flags().BoolP("force", "f", false, "Forces addition to configuration even if package isn't found in nixpkgs")
 }
