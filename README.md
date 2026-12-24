@@ -46,6 +46,4 @@ Including the -s flag will automatically run `nixos-rebuild switch`
 ```sh
 sudo nai <app> -s
 ```
-*Note: nai does not check if <app> actually exists in the [nix packages repository](https://search.nixos.org/packages), please verify that it does.*
-
 
